@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🏠 Smart House Price Prediction</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#eef2f7;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:500px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+h2{
+    text-align:center;
+    color:#1565C0;
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:10px;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+input:focus,
+select:focus{
+    outline:none;
+    border-color:#1565C0;
+}
+
+.btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.predict{
+    background:#2196F3;
+}
+
+.predict:hover{
+    background:#1565C0;
+}
+
+.clear{
+    background:#F44336;
+}
+
+.clear:hover{
+    background:#C62828;
+}
+
+.result{
+    margin-top:25px;
+    padding:20px;
+    background:#E8F5E9;
+    border-radius:10px;
+    text-align:center;
+}
+
+.result h3{
+    color:#2E7D32;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:30px;
+    color:#1B5E20;
+    font-weight:bold;
+}
+
+/* Mobile */
+@media(max-width:600px){
+
+.container{
+    padding:18px;
+}
+
+h2{
+    font-size:24px;
+}
+
+input,
+select{
+    font-size:15px;
+}
+
+.btn{
+    font-size:16px;
+}
+
+.price{
+    font-size:24px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏠 Smart House Price Prediction</h2>
+
+<form action="/predict" method="POST">
+
+<label>Area (sq.ft)</label>
+<input type="number" name="Area"
+value="{{ form.get('Area','') if form else '' }}" required>
+
+<label>Bedrooms</label>
+<input type="number" name="Bedrooms"
+value="{{ form.get('Bedrooms','') if form else '' }}" required>
+
+<label>Bathrooms</label>
+<input type="number" name="Bathrooms"
+value="{{ form.get('Bathrooms','') if form else '' }}" required>
+
+<label>Floors</label>
+<input type="number" name="Floors"
+value="{{ form.get('Floors','') if form else '' }}" required>
+
+<label>Year Built</label>
+<input type="number" name="YearBuilt"
+value="{{ form.get('YearBuilt','') if form else '' }}" required>
+
+<label>Location</label>
+<select name="Location">
+<option value="Urban" {% if form and form.get('Location')=='Urban' %}selected{% endif %}>Urban</option>
+<option value="Suburban" {% if form and form.get('Location')=='Suburban' %}selected{% endif %}>Suburban</option>
+<option value="Rural" {% if form and form.get('Location')=='Rural' %}selected{% endif %}>Rural</option>
+</select>
+
+<label>Condition</label>
+<select name="Condition">
+<option value="Poor" {% if form and form.get('Condition')=='Poor' %}selected{% endif %}>Poor</option>
+<option value="Fair" {% if form and form.get('Condition')=='Fair' %}selected{% endif %}>Fair</option>
+<option value="Good" {% if form and form.get('Condition')=='Good' %}selected{% endif %}>Good</option>
+</select>
+
+<label>Garage</label>
+<select name="Garage">
+<option value="Yes" {% if form and form.get('Garage')=='Yes' %}selected{% endif %}>Yes</option>
+<option value="No" {% if form and form.get('Garage')=='No' %}selected{% endif %}>No</option>
+</select>
+
+<button class="btn predict" type="submit">Predict Price</button>
+
+<button class="btn clear" type="reset">Clear Form</button>
+
+</form>
+
+{% if prediction %}
+<div class="result">
+<h3>Estimated House Price</h3>
+<div class="price">
+₹ {{ "{:,.2f}".format(prediction) }}
+</div>
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
